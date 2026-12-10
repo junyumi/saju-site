@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="양력 생년월일과 태어난 시간으로 사주팔자와 오행을 알아보는 월령 만세력.">
+  <meta name="theme-color" content="#101925">
+  <title>월령 · 나의 사주팔자</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/calendar.js"></script>
+  <script defer src="./assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#birth">사주 입력으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="#top" aria-label="월령 홈">
+        <span class="moon-mark" aria-hidden="true"></span>
+        <span>월령<span class="brand-hanja" aria-hidden="true">月齡</span></span>
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="#birth">사주 보기</a>
+        <a href="#elements">오행 안내</a>
+        <a href="#guide">이용 안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-story">
+          <div class="hero-copy">
+            <h1 id="hero-title">나의 사주팔자</h1>
+            <p class="hero-lead">태어난 날을 이루는 여덟 글자</p>
+            <p class="hero-description">생년월일과 태어난 시간으로 사주의 네 기둥을 확인하고,<br class="desktop-break"> 목·화·토·금·수의 의미를 살펴보세요.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <img src="./assets/moon-mountains.webp" alt="" width="1536" height="1024" fetchpriority="high">
+          </div>
+        </div>
+
+        <div class="birth-panel" id="birth">
+          <div class="panel-heading">
+            <h2>태어난 날 입력</h2>
+            <p id="birth-scope">양력 생일 · 한국 표준시 (UTC+9)</p>
+          </div>
+          <form id="birth-form" novalidate aria-describedby="birth-scope">
+            <fieldset>
+              <legend>생년월일</legend>
+              <div class="date-fields">
+                <label class="number-field">
+                  <span class="visually-hidden">태어난 해</span>
+                  <input id="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="예 1996" required>
+                  <span aria-hidden="true">년</span>
+                </label>
+                <label class="number-field">
+                  <span class="visually-hidden">태어난 달</span>
+                  <input id="month" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="MM" required>
+                  <span aria-hidden="true">월</span>
+                </label>
+                <label class="number-field">
+                  <span class="visually-hidden">태어난 일</span>
+                  <input id="day" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="DD" required>
+                  <span aria-hidden="true">일</span>
+                </label>
+              </div>
+              <p class="field-note" id="date-range">1901년 이후 양력 날짜를 입력해 주세요.</p>
+            </fieldset>
+            <fieldset class="time-fieldset">
+              <legend>태어난 시간</legend>
+              <div class="time-fields">
+                <label class="number-field">
+                  <span class="visually-hidden">태어난 시각의 시</span>
+                  <input id="hour" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="00–23" required>
+                  <span aria-hidden="true">시</span>
+                </label>
+                <label class="number-field">
+                  <span class="visually-hidden">태어난 시각의 분</span>
+                  <input id="minute" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="00–59" required>
+                  <span aria-hidden="true">분</span>
+                </label>
+              </div>
+              <label class="checkbox-row" for="unknown">
+                <input type="checkbox" id="unknown">
+                <span>태어난 시간을 몰라요</span>
+              </label>
+            </fieldset>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <button class="primary-button" type="submit">내 사주 보기</button>
+            <button class="sample-button" type="button" id="sample">예시 결과 보기</button>
+          </form>
+          <p class="privacy-note">입력한 정보는 브라우저에서만 계산합니다.</p>
+          <noscript><p class="form-error">사주를 계산하려면 브라우저에서 JavaScript를 허용해 주세요.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-section" id="results" hidden aria-labelledby="results-title">
+      <div class="shell">
+        <div class="result-header">
+          <div>
+            <h2 class="section-title" id="results-title" tabindex="-1">나의 사주 원국</h2>
+            <p id="result-date"></p>
+          </div>
+          <button type="button" class="outline-button" id="edit-input">입력 수정</button>
+        </div>
+        <p class="boundary-note" id="boundary-note" hidden></p>
+        <ul class="pillars" id="pillars" aria-label="사주 네 기둥"></ul>
+        <div class="result-details">
+          <section class="detail-card" aria-labelledby="chart-title">
+            <h3 id="chart-title">오행 분포</h3>
+            <p id="count-description"></p>
+            <div class="chart" id="element-chart"></div>
+          </section>
+          <section class="detail-card" aria-labelledby="reading-title">
+            <h3 id="reading-title">일간으로 읽는 나의 기질</h3>
+            <p class="reading-symbol" id="reading-symbol"></p>
+            <p class="reading-content" id="reading-content"></p>
+            <p class="reading-question" id="reading-question"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="elements-section" id="elements" aria-labelledby="elements-title">
+      <div class="shell">
+        <div class="element-header">
+          <h2 class="section-title" id="elements-title">다섯 가지 기운, 오행</h2>
+          <p>사주에 쓰이는 다섯 가지 상징을 만나보세요.</p>
+        </div>
+        <div class="element-list" role="tablist" aria-label="오행 선택">
+          <button role="tab" type="button" class="element-tab wood" id="tab-wood" aria-controls="element-info" aria-selected="true" data-element="wood"><span class="element-symbol" aria-hidden="true">木</span><span class="element-name">목</span><span class="element-keyword">성장</span></button>
+          <button role="tab" type="button" class="element-tab fire" id="tab-fire" aria-controls="element-info" aria-selected="false" tabindex="-1" data-element="fire"><span class="element-symbol" aria-hidden="true">火</span><span class="element-name">화</span><span class="element-keyword">표현</span></button>
+          <button role="tab" type="button" class="element-tab earth" id="tab-earth" aria-controls="element-info" aria-selected="false" tabindex="-1" data-element="earth"><span class="element-symbol" aria-hidden="true">土</span><span class="element-name">토</span><span class="element-keyword">안정</span></button>
+          <button role="tab" type="button" class="element-tab metal" id="tab-metal" aria-controls="element-info" aria-selected="false" tabindex="-1" data-element="metal"><span class="element-symbol" aria-hidden="true">金</span><span class="element-name">금</span><span class="element-keyword">판단</span></button>
+          <button role="tab" type="button" class="element-tab water" id="tab-water" aria-controls="element-info" aria-selected="false" tabindex="-1" data-element="water"><span class="element-symbol" aria-hidden="true">水</span><span class="element-name">수</span><span class="element-keyword">흐름</span></button>
+        </div>
+        <div id="element-info" class="element-info wood" role="tabpanel" aria-labelledby="tab-wood" tabindex="0">
+          <h3 id="element-title">목(木), 자라나는 힘</h3>
+          <p id="element-description">봄에 올라오는 새싹처럼 시작과 성장을 상징합니다. 전통 풀이에서는 배움과 변화에 대한 호기심으로 읽기도 합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="guide" aria-labelledby="guide-title">
+      <div class="shell guide-grid">
+        <div>
+          <h2 class="section-title" id="guide-title">사주 읽는 법</h2>
+          <p class="guide-copy">네 기둥의 구성과 월령의 계산 기준을 확인해 보세요.</p>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>사주팔자와 일간은 무엇인가요?</summary>
+            <p>사주는 태어난 해, 달, 날, 시간을 뜻하는 연주·월주·일주·시주 네 기둥입니다. 각 기둥에 천간과 지지가 하나씩 배치되어 여덟 글자를 이룹니다. 일간은 일주의 윗글자인 천간으로, 전통 사주에서 자신을 상징합니다.</p>
+          </details>
+          <details>
+            <summary>음력 생일이나 태어난 시간을 모를 때는요?</summary>
+            <p>음력 생일은 먼저 양력으로 바꿔 입력해 주세요. 태어난 시간이 기억나지 않으면 ‘태어난 시간을 몰라요’를 선택하면 됩니다. 시주는 비워 두고, 그날 절기 경계에 따라 달라지는 기둥도 시간 입력 전까지 비워 둡니다.</p>
+          </details>
+          <details>
+            <summary>어떤 기준으로 결과를 계산하나요?</summary>
+            <p>입력 시간을 한국 표준시(UTC+9)로 계산합니다. 과거 서머타임과 지역별 태양시 보정은 적용하지 않습니다. 연주는 입춘, 월주는 12개 절입 시각을 기준으로 바뀝니다. 절입 시각은 근사값을 사용합니다. 일주는 자정에 바뀌고, 밤 11시부터 자시의 천간은 다음 날 일간을 기준으로 계산합니다.</p>
+            <p>오행 분포는 화면에 표시된 천간과 지지의 대표 오행을 각각 한 번씩 셉니다. 사주 풀이는 전통 문화와 상징을 재미로 살펴보는 참고용입니다.</p>
+            <p class="reference-links"><a href="https://www.weather.gov.hk/en/gts/time/stemsandbranches.htm" target="_blank" rel="noreferrer">홍콩천문대 간지 표</a> <a href="https://www.hko.gov.hk/en/gts/time/24solarterms.htm" target="_blank" rel="noreferrer">홍콩천문대 절기 표</a> <a href="https://aa.usno.navy.mil/faq/sun_approx" target="_blank" rel="noreferrer">미 해군천문대 태양 좌표</a></p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <a class="brand" href="#top" aria-label="월령 맨 위로"><span class="moon-mark" aria-hidden="true"></span><span>월령</span></a>
+      <p>전통 사주 문화를 위한 참고용 만세력</p>
+      <a class="back-top" href="#top">맨 위로</a>
+    </div>
+  </footer>
+
+  <template id="pillar-template">
+    <li class="pillar">
+      <div class="pillar-heading"><h3></h3><p></p></div>
+      <div class="pillar-characters"></div>
+    </li>
+  </template>
+</body>
+</html>
